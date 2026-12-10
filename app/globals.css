@@ -67,7 +67,7 @@ button.danger { color: var(--danger); }
 .kicker { text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 700; margin: 0 0 12px !important; color: #000 !important; }
 .hero.small { padding: 24px 0 28px; }
 .hero.small h1 { font-size: 3rem; }
-.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 2px solid #000; margin-bottom: 20px; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid #000; margin-bottom: 20px; }
 .level-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; text-decoration: none; border-right: 2px solid #000; }
 .level-card:last-child { border-right: 0; }
 .level-card strong { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; }
@@ -108,3 +108,5 @@ select { font: inherit; padding: 9px 10px; border: 1px solid #000; border-radius
 .serp-title { color: #1a0dab; font-size: 1.1rem; }
 .serp-desc { color: #4d5156; font-size: .9rem; }
 .lang-switch { border: 1px solid #000; }
+nav a { white-space: nowrap; }
+@media (max-width: 860px) { .levels { grid-template-columns: repeat(2, 1fr); } .level-card:nth-child(2) { border-right: 0; } .level-card:nth-child(-n+2) { border-bottom: 2px solid #000; } .site-header .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 8px; } }
