@@ -6,6 +6,7 @@ import { Noto_Sans_KR } from "next/font/google";
 import { site } from "@/lib/site";
 import { LANGS, isLang, locale, t, type Lang } from "@/lib/i18n";
 import { LEVELS } from "@/lib/taxonomy";
+import GoogleTranslate from "@/components/GoogleTranslate";
 import "../globals.css";
 
 const noto = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-kr", display: "swap", preload: false });
@@ -55,6 +56,7 @@ export default async function LangLayout({ children, params }: Props) {
           <Script async strategy="afterInteractive" crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} />
         )}
+        <GoogleTranslate pageLanguage={lang} label={lang === "ko" ? "번역" : "Translate"} />
         <header className="site-header">
           <div className="wrap">
             <Link href={`/${lang}`} className="brand">{site.name}</Link>
