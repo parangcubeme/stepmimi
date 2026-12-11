@@ -10,7 +10,19 @@ declare global {
 }
 
 // Google Website Translator dropdown, shown in the top bar of every page.
-export default function GoogleTranslate({ pageLanguage, label }: { pageLanguage: string; label: string }) {
+// Clears Google's translation cookie on every domain variant and reloads the original page.
+function resetTranslation() {
+  const host = location.hostname;
+  const parts = host.split(".");
+  const domains = ["", host, "." + host];
+  for (let i = 1; i < parts.length - 1; i++) domains.push("." + parts.slice(i).join("."));
+  for (const d of domains) {
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ""}`;
+  }
+  location.reload();
+}
+
+export default function GoogleTranslate({ pageLanguage, label, resetLabel }: { pageLanguage: string; label: string; resetLabel: string }) {
   useEffect(() => {
     const init = () => {
       const el = document.getElementById("google_translate_element");
@@ -37,6 +49,7 @@ export default function GoogleTranslate({ pageLanguage, label }: { pageLanguage:
       <div className="wrap">
         <span className="translate-label notranslate">🌐 {label}</span>
         <div id="google_translate_element" className="notranslate" suppressHydrationWarning />
+        <button type="button" className="translate-reset notranslate" onClick={resetTranslation}>{resetLabel}</button>
       </div>
     </div>
   );
