@@ -1,8 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { checkCredentials, createSession, destroySession, requireAdmin } from "@/lib/auth";
-import { deletePost, getPost, savePost, slugify, type Post } from "@/lib/posts";
+import { POSTS_TAG, deletePost, getPost, savePost, slugify, type Post } from "@/lib/posts";
 import { isLang, type Lang } from "@/lib/i18n";
 
 export async function login(_: string | undefined, form: FormData) {
@@ -72,6 +72,7 @@ export async function upsertPost(_: string | undefined, form: FormData) {
   await savePost(post);
   if (existing && moved) await deletePost(existing.lang, existing.slug);
   if (pair && pair.translationKey !== translationKey) await savePost({ ...pair, translationKey });
+  updateTag(POSTS_TAG);
   revalidatePath("/", "layout");
   redirect("/admin");
 }
@@ -81,6 +82,7 @@ export async function removePost(form: FormData) {
   const lang = String(form.get("lang") ?? "");
   const slug = String(form.get("slug") ?? "");
   if (slug && isLang(lang)) await deletePost(lang, slug);
+  updateTag(POSTS_TAG);
   revalidatePath("/", "layout");
   redirect("/admin");
 }
