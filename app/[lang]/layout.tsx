@@ -56,7 +56,7 @@ export default async function LangLayout({ children, params }: Props) {
           <Script async strategy="afterInteractive" crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} />
         )}
-        <GoogleTranslate pageLanguage={lang} label={lang === "ko" ? "번역" : "Translate"} resetLabel={lang === "ko" ? "원문 보기" : "Original"} />
+        <GoogleTranslate pageLanguage={lang} label={lang === "ko" ? "번역" : "Translate"} resetLabel={lang === "ko" ? "원문 보기" : "Original"} placeholder={lang === "ko" ? "언어 선택" : "Language"} />
         <header className="site-header">
           <div className="wrap">
             <Link href={`/${lang}`} className="brand">{site.name}</Link>
