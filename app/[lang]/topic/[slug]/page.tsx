@@ -4,9 +4,10 @@ import { getAllPosts } from "@/lib/posts";
 import { CATEGORIES } from "@/lib/taxonomy";
 import { t, type Lang } from "@/lib/i18n";
 import PostList from "@/components/PostList";
+import Pagination, { paginate } from "@/components/Pagination";
 
 export const dynamic = "force-dynamic";
-type Props = { params: Promise<{ lang: string; slug: string }> };
+type Props = { params: Promise<{ lang: string; slug: string }>; searchParams?: Promise<{ page?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang: l, slug } = await params;
@@ -20,12 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function TopicPage({ params }: Props) {
+export default async function TopicPage({ params, searchParams }: Props) {
   const { lang: l, slug } = await params;
   const lang = l as Lang;
   const c = CATEGORIES.find((v) => v.slug === slug);
   if (!c) notFound();
-  const posts = await getAllPosts({ lang, category: c.slug });
+  const { page, totalPages, items: posts } = paginate(await getAllPosts({ lang, category: c.slug }), (await searchParams)?.page);
   return (
     <>
       <section className="hero small">
@@ -33,6 +34,7 @@ export default async function TopicPage({ params }: Props) {
         <h1>{c.label[lang]}</h1>
       </section>
       <PostList posts={posts} lang={lang} />
+      <Pagination page={page} totalPages={totalPages} basePath={`/${lang}/topic/${slug}`} prev={lang === "ko" ? "‹ 이전" : "‹ Prev"} next={lang === "ko" ? "다음 ›" : "Next ›"} label={lang === "ko" ? "페이지" : "Pages"} />
     </>
   );
 }

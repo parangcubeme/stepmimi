@@ -126,3 +126,10 @@ body { top: 0 !important; }
 .translate-reset { background: transparent; color: #fff; border: 1px solid #fff; padding: 3px 8px; font: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .08em; cursor: pointer; }
 .translate-reset:hover { background: #fff; color: #000; }
 @media (max-width: 600px) { .translate-bar .wrap { justify-content: space-between; gap: 6px; padding-top: 4px; padding-bottom: 4px; } }
+
+/* pagination */
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 40px 0 8px; }
+.pagination a, .pagination span { min-width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; border: 1px solid #000; text-decoration: none; font-weight: 700; font-size: .85rem; }
+.pagination .current { background: #000; color: #fff; }
+.pagination .page-gap { border: none; min-width: 20px; padding: 0; }
+.pagination .page-step { letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }

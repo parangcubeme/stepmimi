@@ -4,13 +4,14 @@ import { site } from "@/lib/site";
 import { t, type Lang } from "@/lib/i18n";
 import { LEVELS, CATEGORIES } from "@/lib/taxonomy";
 import PostList from "@/components/PostList";
+import Pagination, { paginate } from "@/components/Pagination";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+export default async function Home({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ page?: string | string[] }> }) {
   const lang = (await params).lang as Lang;
   const d = t[lang];
-  const posts = await getAllPosts({ lang });
+  const { page, totalPages, items: posts } = paginate(await getAllPosts({ lang }), (await searchParams).page);
   return (
     <>
       <section className="hero">
@@ -33,6 +34,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </nav>
       <h2 className="section-title">{d.latest}</h2>
       <PostList posts={posts} lang={lang} />
+      <Pagination page={page} totalPages={totalPages} basePath={`/${lang}`} prev={lang === "ko" ? "‹ 이전" : "‹ Prev"} next={lang === "ko" ? "다음 ›" : "Next ›"} label={lang === "ko" ? "페이지" : "Pages"} />
     </>
   );
 }
