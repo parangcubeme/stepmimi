@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getAllPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
-import { t, type Lang } from "@/lib/i18n";
+import { isLang, t, type Lang } from "@/lib/i18n";
 import { LEVELS, CATEGORIES } from "@/lib/taxonomy";
 import PostList from "@/components/PostList";
 import Pagination, { paginate } from "@/components/Pagination";
@@ -9,7 +10,10 @@ import Pagination, { paginate } from "@/components/Pagination";
 export const dynamic = "force-dynamic";
 
 export default async function Home({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ page?: string | string[] }> }) {
-  const lang = (await params).lang as Lang;
+  const raw = (await params).lang;
+  // Unknown first segments such as /favicon.ico land here; answer 404 instead of crashing on t[lang].
+  if (!isLang(raw)) notFound();
+  const lang: Lang = raw;
   const d = t[lang];
   const { page, totalPages, items: posts } = paginate(await getAllPosts({ lang }), (await searchParams).page);
   return (
